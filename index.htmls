@@ -1,0 +1,175 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Jyeshtatha ❤️</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+ background:#080711;color:white;
+ font-family:Georgia,serif;
+ text-align:center;overflow-x:hidden;
+}
+.hero{
+ min-height:100vh;display:flex;
+ flex-direction:column;justify-content:center;
+ align-items:center;padding:25px;
+ background:radial-gradient(circle at center,#32134d,#100b20 50%,#05040a);
+ position:relative;
+}
+.tag{color:#d7a6ff;letter-spacing:5px;font-size:12px}
+h1{
+ font-size:clamp(36px,9vw,70px);
+ margin:25px 0;color:white;
+ text-shadow:0 0 15px #c76aff,0 0 40px #8b36ff;
+ animation:glow 2s infinite alternate;
+}
+@keyframes glow{
+ from{text-shadow:0 0 10px #a34cff}
+ to{text-shadow:0 0 35px #d89aff,0 0 60px #8d35ff}
+}
+.date{
+ font-size:clamp(25px,6vw,42px);
+ color:#e7bdff;letter-spacing:7px;
+ margin:15px;animation:pulse 2s infinite;
+}
+@keyframes pulse{50%{transform:scale(1.08);opacity:.7}}
+p{color:#d5c8e6;line-height:1.8}
+button{
+ border:1px solid #d59aff;
+ background:linear-gradient(90deg,#6419a0,#a13dce);
+ color:white;padding:15px 28px;
+ border-radius:30px;font-size:15px;
+ margin:25px;cursor:pointer;
+ box-shadow:0 0 20px #9239d9;
+}
+section{padding:65px 18px}
+h2{color:#e2b5ff;font-size:30px;margin-bottom:25px}
+.cake{font-size:90px;animation:bounce 2s infinite}
+@keyframes bounce{50%{transform:translateY(-15px)}}
+.gallery{
+ display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:12px;max-width:800px;margin:auto;
+}
+.gallery img{
+ width:100%;aspect-ratio:1/1;object-fit:cover;
+ border-radius:16px;border:1px solid #bd75ff;
+ box-shadow:0 0 15px #7123a5;
+ cursor:pointer;transition:.3s;
+}
+.gallery img:hover{transform:scale(1.04)}
+.gallery img:last-child:nth-child(odd){
+ grid-column:1/-1;width:50%;justify-self:center;
+}
+.letter{
+ max-width:650px;margin:auto;padding:30px;
+ background:#171022;border:1px solid #713e9c;
+ border-radius:20px;box-shadow:0 0 25px #411b60;
+}
+.heart{
+ position:fixed;bottom:-30px;
+ animation:float 7s linear infinite;
+ pointer-events:none;z-index:5;
+}
+@keyframes float{
+ to{transform:translateY(-110vh) rotate(360deg);opacity:0}
+}
+footer{padding:30px;color:#ad8dc7}
+#viewer{
+ display:none;position:fixed;inset:0;
+ background:#000e;z-index:20;
+ justify-content:center;align-items:center;
+}
+#viewer img{max-width:95%;max-height:90%;border-radius:15px}
+@media(max-width:480px){
+ .gallery{gap:8px}
+ section{padding:50px 12px}
+}
+</style>
+</head>
+
+<body>
+
+<div class="hero">
+ <div class="tag">✦ A SPECIAL DAY FOR SOMEONE SPECIAL ✦</div>
+ <h1>Happy Birthday<br>Jyeshtatha ❤️</h1>
+ <div class="date">19 DECEMBER</div>
+ <p>My Little Sister, My Forever Happiness.</p>
+ <div class="cake">🎂</div>
+ <button onclick="surprise()">OPEN YOUR SURPRISE 🎁</button>
+ <p>Scroll down for your special surprise ↓</p>
+</div>
+
+<section id="surprise">
+ <h2>✨ A Day Made For You ✨</h2>
+ <p>You are not just my sister,<br>you are one of the most beautiful parts of my life.</p>
+</section>
+
+<section>
+ <h2>📸 Beautiful Memories</h2>
+  
+<div class="gallery">
+  <img src="photo1.jpg" onclick="view(this)">
+  <img src="photo2.jpg" onclick="view(this)">
+  <img src="photo3.jpg" onclick="view(this)">
+  <img src="photo4.jpg" onclick="view(this)">
+  <img src="photo5.jpg" onclick="view(this)">
+</div>
+
+</section>
+
+<section>
+ <h2>💌 A Letter For You</h2>
+ <div class="letter">
+  <p>
+   Dear Jyeshtatha ❤️<br><br>
+   Happy Birthday to my sweetest little sister!
+   May your life always be filled with happiness,
+   love, success and endless smiles.<br><br>
+   Keep smiling, keep shining and never stop
+   believing in yourself. No matter what happens,
+   I'll always be there for you.<br><br>
+   You are truly special to me. Love you always! ❤️
+   <br><br>
+   <b>With lots of love ❤️</b>
+  </p>
+ </div>
+</section>
+
+<section>
+ <h2>🎂 Once Again, Happy Birthday!</h2>
+ <div class="cake">🎂🎉</div>
+ <p>May all your dreams come true. Love you! ❤️</p>
+</section>
+
+<div id="viewer" onclick="this.style.display='none'">
+ <img id="bigphoto">
+</div>
+
+<footer>Made with ❤️ for Jyeshtatha</footer>
+
+<script>
+function surprise(){
+ document.getElementById('surprise').scrollIntoView({behavior:'smooth'});
+}
+function view(img){
+ document.getElementById('bigphoto').src=img.src;
+ document.getElementById('viewer').style.display='flex';
+}
+function heart(){
+ const h=document.createElement('div');
+ h.className='heart';
+ h.innerHTML=['💜','❤️','✨','🌸'][Math.floor(Math.random()*4)];
+ h.style.left=Math.random()*100+'vw';
+ h.style.fontSize=(15+Math.random()*20)+'px';
+ document.body.appendChild(h);
+ setTimeout(()=>h.remove(),7000);
+}
+setInterval(heart,500);
+</script>
+
+</body>
+</html>
